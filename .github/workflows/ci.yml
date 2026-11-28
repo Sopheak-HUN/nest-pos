@@ -52,7 +52,8 @@ jobs:
 
       - name: Forbid unsafe raw SQL
         run: |
-          if grep -rnE '\$(queryRawUnsafe|executeRawUnsafe)' src prisma; then
+          # src/generated is the Prisma client itself, which declares these methods.
+          if grep -rnE --exclude-dir=generated '\$(queryRawUnsafe|executeRawUnsafe)' src prisma test; then
             echo "Use tagged \$queryRaw / \$executeRaw templates (parameterized) instead." >&2
             exit 1
           fi
