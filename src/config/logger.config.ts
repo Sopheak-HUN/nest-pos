@@ -4,6 +4,7 @@ import type { Params } from 'nestjs-pino';
 import type { LevelWithSilent } from 'pino';
 import { REQUEST_ID_HEADER } from './security.config.js';
 import type { AppConfig } from './app.config.js';
+import type { LogLevel } from './log-level.js';
 
 /**
  * Anything matching these paths is replaced with "[REDACTED]" before a log
@@ -56,7 +57,10 @@ const levelFor = (
 };
 
 /** Structured JSON logs (pino). Pretty output only on a developer machine. */
-export const createLoggerOptions = (app: AppConfig, level: string): Params => ({
+export const createLoggerOptions = (
+  app: AppConfig,
+  level: LogLevel,
+): Params => ({
   pinoHttp: {
     level,
     genReqId: resolveRequestId,

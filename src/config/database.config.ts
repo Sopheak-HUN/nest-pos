@@ -1,5 +1,6 @@
 import { registerAs } from '@nestjs/config';
 import { parseInteger } from './env.parsers.js';
+import { isVerboseLevel, resolveLogLevel } from './log-level.js';
 
 export const databaseConfig = registerAs('database', () => ({
   url: process.env.DATABASE_URL ?? '',
@@ -11,6 +12,10 @@ export const databaseConfig = registerAs('database', () => ({
   statementTimeoutMs: parseInteger(
     process.env.DATABASE_STATEMENT_TIMEOUT_MS,
     10_000,
+  ),
+  /** Log every SQL statement (text + duration, never parameters) at debug level. */
+  logQueries: isVerboseLevel(
+    resolveLogLevel(process.env.NODE_ENV, process.env.LOG_LEVEL),
   ),
 }));
 

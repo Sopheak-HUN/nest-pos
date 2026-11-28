@@ -23,6 +23,7 @@ const createBaseClient = (config: DatabaseConfig) =>
       statement_timeout: config.statementTimeoutMs,
     }),
     log: [
+      { emit: 'event', level: 'query' },
       { emit: 'event', level: 'warn' },
       { emit: 'event', level: 'error' },
     ],
@@ -54,6 +55,17 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     this.base = createBaseClient(config);
     this.base.$on('warn', (event) => this.logger.warn(event.message));
     this.base.$on('error', (event) => this.logger.error(event.message));
+    if (config.logQueries) {
+      // Parameters are deliberately not logged: they can hold password
+      // hashes, token hashes and personal data.
+      this.base.$on('query', (event) =>
+        this.logger.debug({
+          msg: 'SQL query',
+          query: event.query,
+          durationMs: event.duration,
+        }),
+      );
+    }
     this.client = createExtendedClient(this.base);
   }
 

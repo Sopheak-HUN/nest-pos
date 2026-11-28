@@ -127,14 +127,12 @@ describe('Users (e2e)', () => {
       [
         'create users',
         () =>
-          http()
-            .post('/users')
-            .send({
-              email: 'n@example.com',
-              password: TEST_PASSWORD,
-              firstName: 'N',
-              lastName: 'N',
-            }),
+          http().post('/users').send({
+            email: 'n@example.com',
+            password: TEST_PASSWORD,
+            firstName: 'N',
+            lastName: 'N',
+          }),
       ],
     ])('requires the admin role to %s', async (_label, call) => {
       await asAccount(call(), alice).expect(403);

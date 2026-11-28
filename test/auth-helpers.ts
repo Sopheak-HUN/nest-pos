@@ -30,12 +30,10 @@ export const registerAccount = async (
     .expect(201);
 
   if (role !== Role.USER) {
-    await app
-      .get(PrismaService)
-      .withDeleted.user.update({
-        where: { id: res.body.user.id },
-        data: { role },
-      });
+    await app.get(PrismaService).withDeleted.user.update({
+      where: { id: res.body.user.id },
+      data: { role },
+    });
   }
 
   return {

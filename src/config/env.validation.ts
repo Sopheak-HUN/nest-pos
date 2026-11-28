@@ -7,6 +7,7 @@ import {
   IsIn,
   IsInt,
   IsNotEmpty,
+  IsOptional,
   IsString,
   Matches,
   Max,
@@ -68,8 +69,14 @@ class EnvironmentVariables {
   })
   BODY_LIMIT = '100kb';
 
+  /**
+   * Optional. Unset: debug in development/test, info in staging/production
+   * (see log-level.ts). No class default, so nothing is written back to
+   * process.env and the environment-based default stays in charge.
+   */
+  @IsOptional()
   @IsIn(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
-  LOG_LEVEL = 'info';
+  LOG_LEVEL?: string;
 
   // ----- Access control ---------------------------------------------------------
   /** Comma-separated. Several keys may be active at once to allow rotation. */
