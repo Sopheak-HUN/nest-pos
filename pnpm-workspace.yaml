@@ -1,0 +1,11 @@
+allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  argon2: true
+  esbuild: true
+  prisma: true
+
+# Security override: @prisma/config 7.10.1 pins effect 3.20.0 (GHSA-7589-6fvf-x4pw,
+# ReDoS). Same major, patched. Remove once Prisma ships a fixed pin.
+overrides:
+  effect: '3.22.5'

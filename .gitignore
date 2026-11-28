@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# generated Prisma client
+src/generated/
+
+# environment (never commit real secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local Claude Code settings
+.claude/settings.local.json
+
+/src/generated/prisma
+
+# duplicate agent skill copies created by `prisma init` (canonical copy: .claude/skills)
+.agents/
+.windsurf/

@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+src/generated
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+.agents
+.windsurf
+test
+*.md
+*.log
+*.tsbuildinfo
+docker-compose.yml
